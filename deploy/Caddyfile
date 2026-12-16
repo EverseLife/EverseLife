@@ -117,3 +117,11 @@ www.{$LANDING_DOMAIN} {
 		format console
 	}
 }
+
+# Zhora (github.com/sumrak10/zhora) — the MCP server of its message archive.
+# The zhora-mcp container joins everselife_default from Zhora's own compose
+# (/opt/zhora); the bearer token is checked by the MCP server, not here. Remove
+# this block together with that service if Zhora ever moves off this host.
+zhora.everse.life {
+	reverse_proxy zhora-mcp:8765
+}
